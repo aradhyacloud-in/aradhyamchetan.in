@@ -1,49 +1,99 @@
+/* ============ Projects (accordion) ============ */
 let projectsData = [];
 let currentFilter = 'all';
 
-/* ---------- Projects ---------- */
-const projectsTrack = document.getElementById('projectsTrack');
-const prevBtn = document.getElementById('prevBtn');
-const nextBtn = document.getElementById('nextBtn');
+const list = document.getElementById('projectsList');
 const filterWrap = document.getElementById('projectFilters');
+
+// Works even if "category" is missing or named "aws" in an older JSON
+const SF_RE = /salesforce|apex|lightning|lwc|sfdx|revenue cloud|cpq|trailhead/i;
+function getCategory(p) {
+    const c = (p.category || '').toLowerCase().trim();
+    if (c === 'salesforce') return 'salesforce';
+    if (c === 'devsecops' || c === 'aws' || c === 'devops') return 'devsecops';
+    return SF_RE.test(`${p.title} ${p.tools}`) ? 'salesforce' : 'devsecops';
+}
 
 async function fetchProjects() {
     try {
-        const response = await fetch('projects.json');
+        const response = await fetch('projects.json', { cache: 'no-store' });
         projectsData = await response.json();
-        loadProjects();
+        renderProjects();
     } catch (error) {
         console.error('Error loading projects.json:', error);
+        list.innerHTML = '<p class="acc-empty">Projects could not be loaded. If testing locally, open the site through a local server (e.g. VS Code Live Server) instead of double-clicking the file.</p>';
     }
 }
 
-function loadProjects() {
-    projectsTrack.innerHTML = '';
-    const list = projectsData.filter(p => currentFilter === 'all' || p.category === currentFilter);
+function renderProjects() {
+    list.innerHTML = '';
+    const items = projectsData.filter(p => currentFilter === 'all' || getCategory(p) === currentFilter);
 
-    list.forEach((project, i) => {
-        const isSF = project.category === 'salesforce';
-        const card = document.createElement('div');
-        card.className = 'project-card';
-        card.dataset.category = project.category || 'aws';
-        card.style.animationDelay = `${i * 0.08}s`;
-        card.innerHTML = `
-            <div>
-                <span class="project-tag">
-                    <i class="${isSF ? 'fa-brands fa-salesforce' : 'fa-brands fa-aws'}"></i>
-                    ${isSF ? 'Salesforce' : 'AWS & DevSecOps'}
-                    ${project.status ? `<span class="project-status">• ${project.status}</span>` : ''}
+    if (!items.length) {
+        list.innerHTML = '<p class="acc-empty">No projects in this category yet.</p>';
+        return;
+    }
+
+    items.forEach((p, i) => {
+        const cat = getCategory(p);
+        const isSF = cat === 'salesforce';
+        const tools = String(p.tools || '').split(',').map(t => t.trim()).filter(Boolean);
+
+        const el = document.createElement('div');
+        el.className = 'acc-item';
+        el.dataset.category = cat;
+        el.style.animationDelay = `${i * 0.08}s`;
+        el.innerHTML = `
+            <button class="acc-head" aria-expanded="false">
+                <span class="acc-num">${String(i + 1).padStart(2, '0')}</span>
+                <span class="acc-main">
+                    <span class="acc-title">${p.title}</span>
+                    <span class="acc-sub">${p.aim}</span>
                 </span>
-                <h3 class="project-title">${project.title}</h3>
-                <p class="project-tech"><i class="fa-solid fa-screwdriver-wrench"></i> ${project.tools}</p>
-                <p class="project-summary">${project.aim}</p>
+                <span class="acc-tag">
+                    <i class="${isSF ? 'fa-brands fa-salesforce' : 'fa-brands fa-aws'}"></i>
+                    ${isSF ? 'Salesforce' : 'DevSecOps'}
+                    ${p.status ? `<span class="acc-status">&bull; ${p.status}</span>` : ''}
+                </span>
+                <span class="acc-chevron"><i class="fa-solid fa-chevron-down"></i></span>
+            </button>
+            <div class="acc-panel">
+                <div class="acc-panel-inner">
+                    <div class="acc-body">
+                        <div class="acc-tools">${tools.map(t => `<span>${t}</span>`).join('')}</div>
+                        <div class="acc-grid">
+                            <div class="acc-field"><span>Outcome</span><p>${p.success}</p></div>
+                            <div class="acc-field"><span>Timeline</span><p>${p.timeline}</p></div>
+                        </div>
+                        <p class="acc-desc">${p.desc}</p>
+                    </div>
+                </div>
             </div>
-            <button class="btn-secondary" onclick="openModal(${project.id})">View Project <i class="fa-solid fa-arrow-right"></i></button>
         `;
-        projectsTrack.appendChild(card);
+        list.appendChild(el);
     });
-    projectsTrack.scrollTo({ left: 0 });
+
+    // Open the first project by default
+    const first = list.querySelector('.acc-item');
+    if (first) toggleItem(first, true);
 }
+
+function toggleItem(item, forceOpen) {
+    const wasOpen = item.classList.contains('open');
+    list.querySelectorAll('.acc-item.open').forEach(i => {
+        i.classList.remove('open');
+        i.querySelector('.acc-head').setAttribute('aria-expanded', 'false');
+    });
+    if (forceOpen || !wasOpen) {
+        item.classList.add('open');
+        item.querySelector('.acc-head').setAttribute('aria-expanded', 'true');
+    }
+}
+
+list.addEventListener('click', (e) => {
+    const head = e.target.closest('.acc-head');
+    if (head) toggleItem(head.parentElement);
+});
 
 filterWrap.addEventListener('click', (e) => {
     const btn = e.target.closest('.filter-btn');
@@ -51,48 +101,10 @@ filterWrap.addEventListener('click', (e) => {
     filterWrap.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
     currentFilter = btn.dataset.filter;
-    loadProjects();
+    renderProjects();
 });
 
-function scrollStep() {
-    const card = projectsTrack.querySelector('.project-card');
-    return card ? card.offsetWidth + 28 : 350;
-}
-nextBtn.addEventListener('click', () => projectsTrack.scrollBy({ left: scrollStep(), behavior: 'smooth' }));
-prevBtn.addEventListener('click', () => projectsTrack.scrollBy({ left: -scrollStep(), behavior: 'smooth' }));
-
-/* ---------- Modal ---------- */
-const modal = document.getElementById('projectModal');
-const closeModal = document.querySelector('.close-modal');
-const mTitle = document.getElementById('modalTitle');
-const mAim = document.getElementById('modalAim');
-const mTools = document.getElementById('modalTools');
-const mSuccess = document.getElementById('modalSuccess');
-const mTimeline = document.getElementById('modalTimeline');
-const mDesc = document.getElementById('modalDesc');
-
-window.openModal = function (id) {
-    const project = projectsData.find(p => p.id === id);
-    if (!project) return;
-    mTitle.innerText = project.title;
-    mAim.innerText = project.aim;
-    mTools.innerText = project.tools;
-    mSuccess.innerText = project.success;
-    mTimeline.innerText = project.timeline;
-    mDesc.innerText = project.desc;
-    modal.classList.add('show');
-    document.body.style.overflow = 'hidden';
-};
-
-function hideModal() {
-    modal.classList.remove('show');
-    document.body.style.overflow = 'auto';
-}
-closeModal.addEventListener('click', hideModal);
-window.addEventListener('click', (e) => { if (e.target === modal) hideModal(); });
-window.addEventListener('keydown', (e) => { if (e.key === 'Escape') hideModal(); });
-
-/* ---------- Navbar, progress, back-to-top ---------- */
+/* ============ Navbar, progress, back-to-top ============ */
 const navbar = document.getElementById('navbar');
 const progress = document.getElementById('scrollProgress');
 const backToTop = document.getElementById('backToTop');
@@ -119,7 +131,7 @@ navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
     navToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
 }));
 
-/* Active nav link on scroll */
+/* Active nav link */
 const sections = document.querySelectorAll('section[id]');
 const linkEls = document.querySelectorAll('.nav-links a:not(.btn-primary)');
 const spy = new IntersectionObserver((entries) => {
@@ -131,7 +143,7 @@ const spy = new IntersectionObserver((entries) => {
 }, { rootMargin: '-45% 0px -50% 0px' });
 sections.forEach(s => spy.observe(s));
 
-/* ---------- Cursor glow ---------- */
+/* ============ Cursor glow ============ */
 const glow = document.getElementById('cursorGlow');
 window.addEventListener('mousemove', (e) => {
     glow.classList.add('active');
@@ -140,7 +152,7 @@ window.addEventListener('mousemove', (e) => {
 }, { passive: true });
 document.addEventListener('mouseleave', () => glow.classList.remove('active'));
 
-/* ---------- Typing effect ---------- */
+/* ============ Typing effect ============ */
 (function typeEffect() {
     const el = document.getElementById('typedText');
     if (!el) return;
@@ -160,20 +172,26 @@ document.addEventListener('mouseleave', () => glow.classList.remove('active'));
     tick();
 })();
 
-/* ---------- Scroll reveal (with stagger) ---------- */
+/* ============ Scroll reveal (staggered) ============ */
+document.querySelectorAll('.chips').forEach(group => {
+    group.querySelectorAll('span').forEach((s, i) => s.style.setProperty('--i', i));
+});
+
 const revealObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
         if (!entry.isIntersecting) return;
         const el = entry.target;
-        const siblings = [...el.parentElement.children].filter(c => c.classList.contains('reveal'));
-        el.style.transitionDelay = Math.min(siblings.indexOf(el), 6) * 0.09 + 's';
+        if (el.classList.contains('reveal')) {
+            const siblings = [...el.parentElement.children].filter(c => c.classList.contains('reveal'));
+            el.style.setProperty('--d', Math.min(siblings.indexOf(el), 6) * 0.09 + 's');
+        }
         el.classList.add('visible');
         revealObserver.unobserve(el);
     });
 }, { threshold: 0.12 });
 document.querySelectorAll('.reveal, .reveal-right').forEach(el => revealObserver.observe(el));
 
-/* ---------- Counters ---------- */
+/* ============ Counters ============ */
 const counterObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
         if (!entry.isIntersecting) return;
@@ -184,7 +202,8 @@ const counterObserver = new IntersectionObserver((entries) => {
         const duration = 1600;
         function step(now) {
             const p = Math.min((now - start) / duration, 1);
-            el.textContent = Math.floor((1 - Math.pow(1 - p, 3)) * target) + (p === 1 ? suffix : '');
+            const val = Math.floor((1 - Math.pow(1 - p, 3)) * target);
+            el.textContent = p === 1 ? target + suffix : val;
             if (p < 1) requestAnimationFrame(step);
         }
         requestAnimationFrame(step);
@@ -193,7 +212,7 @@ const counterObserver = new IntersectionObserver((entries) => {
 }, { threshold: 0.6 });
 document.querySelectorAll('.stat-num').forEach(el => counterObserver.observe(el));
 
-/* ---------- 3D tilt on cards (desktop only) ---------- */
+/* ============ 3D tilt (desktop only) ============ */
 if (window.matchMedia('(hover: hover)').matches) {
     document.addEventListener('mousemove', (e) => {
         const card = e.target.closest('.pillar, .cert-card');
@@ -209,5 +228,5 @@ if (window.matchMedia('(hover: hover)').matches) {
     });
 }
 
-/* ---------- Init ---------- */
+/* ============ Init ============ */
 fetchProjects();
