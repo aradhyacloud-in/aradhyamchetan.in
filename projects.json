@@ -1,6 +1,7 @@
 [
     {
         "id": 1,
+        "category": "aws",
         "title": "Identity & Access Management",
         "aim": "Implement robust IAM policies to enforce least-privilege access across AWS infrastructure.",
         "tools": "AWS IAM, Active Directory, SSO, Terraform",
@@ -10,6 +11,7 @@
     },
     {
         "id": 2,
+        "category": "aws",
         "title": "Enterprise AWS Migration",
         "aim": "Migrate legacy on-premise applications to highly available, secure AWS infrastructure.",
         "tools": "AWS EC2, VPC, RDS, CloudFormation, DMS",
@@ -19,6 +21,7 @@
     },
     {
         "id": 3,
+        "category": "aws",
         "title": "Next.JS Portfolio Site on AWS",
         "aim": "Deploy a modern, serverless web application using CI/CD.",
         "tools": "Next.JS, AWS Amplify, Route53, GitHub Actions",
@@ -28,6 +31,7 @@
     },
     {
         "id": 4,
+        "category": "aws",
         "title": "CloudPipe DevOps CI/CD",
         "aim": "Automate build and deployment pipelines for microservices.",
         "tools": "Jenkins, Docker, Kubernetes (EKS), Helm",
@@ -37,6 +41,7 @@
     },
     {
         "id": 5,
+        "category": "aws",
         "title": "ServerTask: Serverless API",
         "aim": "Build a highly scalable backend without provisioning servers.",
         "tools": "AWS Lambda, API Gateway, DynamoDB, Python",
@@ -46,11 +51,63 @@
     },
     {
         "id": 6,
+        "category": "aws",
         "title": "Containerize NodeJS App",
         "aim": "Create a reproducible container environment for a Node.js application with a persistent database.",
         "tools": "Node.js, Docker, Docker-Compose, MySQL",
         "success": "Standardized development environments and streamlined micro-service deployment.",
         "timeline": "2 Weeks",
         "desc": "Wrote multi-stage Dockerfiles. Configured bind mounts for local development and persistent volumes for the MySQL database. Set up Docker networking for secure inter-container communication using Docker-Compose."
+    },
+    {
+        "id": 7,
+        "category": "salesforce",
+        "title": "Lead-to-Opportunity Automation",
+        "aim": "Automate lead qualification, assignment and conversion to shorten the sales cycle in Sales Cloud.",
+        "tools": "Sales Cloud, Apex, Flow, Assignment Rules, Reports & Dashboards",
+        "success": "Cut manual lead handling effort by ~40% and improved lead response time.",
+        "timeline": "6 Weeks",
+        "desc": "Designed scoring and round-robin assignment logic using Flows and Apex. Built approval processes for discounts, validation rules for data quality, and executive dashboards that give sales leaders live pipeline visibility."
+    },
+    {
+        "id": 8,
+        "category": "salesforce",
+        "title": "Custom Lightning Web Component Suite",
+        "aim": "Build a reusable LWC library to give sales reps a faster, unified account and opportunity view.",
+        "tools": "Lightning Web Components, Apex, SOQL, Jest, Lightning Data Service",
+        "success": "Reduced page clicks per task by ~35% with 85%+ Apex test coverage.",
+        "timeline": "8 Weeks",
+        "desc": "Developed modular LWCs with wire adapters and imperative Apex for account health scoring, related-record timelines and inline editing. Followed bulkified trigger patterns, governor-limit best practices and Jest unit testing."
+    },
+    {
+        "id": 9,
+        "category": "salesforce",
+        "title": "Salesforce CI/CD with SFDX & GitHub Actions",
+        "aim": "Bring DevOps discipline to Salesforce with automated validation, testing and deployments across sandboxes.",
+        "tools": "Salesforce CLI (SFDX), GitHub Actions, Scratch Orgs, Git, Apex Tests",
+        "success": "Replaced manual change-set releases with repeatable pipelines and fewer deployment errors.",
+        "timeline": "4 Weeks",
+        "desc": "Created a Git-based branching strategy and pipelines that validate pull requests against scratch orgs, run Apex tests, and promote metadata through UAT to production. Combines my AWS DevOps and Salesforce expertise."
+    },
+    {
+        "id": 10,
+        "category": "salesforce",
+        "title": "Salesforce ↔ AWS Event Integration",
+        "aim": "Connect Salesforce with AWS services to process business events in real time.",
+        "tools": "Platform Events, REST API, AWS Lambda, API Gateway, SQS, Named Credentials",
+        "success": "Enabled near real-time, secure data sync between CRM and backend systems.",
+        "timeline": "5 Weeks",
+        "desc": "Published Platform Events from Salesforce to an API Gateway endpoint backed by Lambda and SQS for reliable processing. Secured the integration with Named Credentials, OAuth and IAM least-privilege policies."
+    },
+    {
+        "id": 11,
+        "category": "salesforce",
+        "status": "In Progress",
+        "title": "Revenue Cloud: Quote-to-Cash Blueprint",
+        "aim": "Model a complete quote-to-cash flow in Salesforce Revenue Cloud, from product catalog to billing.",
+        "tools": "Salesforce Revenue Cloud, CPQ, Product & Pricing, Billing, Flow",
+        "success": "Learning project: end-to-end sandbox prototype covering pricing, quoting and invoicing.",
+        "timeline": "Ongoing",
+        "desc": "Building a hands-on prototype with product bundles, tiered pricing rules, discount approvals, contract generation and billing schedules. This reflects my active upskilling in Revenue Cloud and its revenue lifecycle capabilities."
     }
 ]
