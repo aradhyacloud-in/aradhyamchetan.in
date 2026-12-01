@@ -1,7 +1,7 @@
 [
     {
         "id": 1,
-        "category": "aws",
+        "category": "devsecops",
         "title": "Identity & Access Management",
         "aim": "Implement robust IAM policies to enforce least-privilege access across AWS infrastructure.",
         "tools": "AWS IAM, Active Directory, SSO, Terraform",
@@ -11,7 +11,7 @@
     },
     {
         "id": 2,
-        "category": "aws",
+        "category": "devsecops",
         "title": "Enterprise AWS Migration",
         "aim": "Migrate legacy on-premise applications to highly available, secure AWS infrastructure.",
         "tools": "AWS EC2, VPC, RDS, CloudFormation, DMS",
@@ -21,7 +21,7 @@
     },
     {
         "id": 3,
-        "category": "aws",
+        "category": "devsecops",
         "title": "Next.JS Portfolio Site on AWS",
         "aim": "Deploy a modern, serverless web application using CI/CD.",
         "tools": "Next.JS, AWS Amplify, Route53, GitHub Actions",
@@ -31,7 +31,7 @@
     },
     {
         "id": 4,
-        "category": "aws",
+        "category": "devsecops",
         "title": "CloudPipe DevOps CI/CD",
         "aim": "Automate build and deployment pipelines for microservices.",
         "tools": "Jenkins, Docker, Kubernetes (EKS), Helm",
@@ -41,7 +41,7 @@
     },
     {
         "id": 5,
-        "category": "aws",
+        "category": "devsecops",
         "title": "ServerTask: Serverless API",
         "aim": "Build a highly scalable backend without provisioning servers.",
         "tools": "AWS Lambda, API Gateway, DynamoDB, Python",
@@ -51,7 +51,7 @@
     },
     {
         "id": 6,
-        "category": "aws",
+        "category": "devsecops",
         "title": "Containerize NodeJS App",
         "aim": "Create a reproducible container environment for a Node.js application with a persistent database.",
         "tools": "Node.js, Docker, Docker-Compose, MySQL",
@@ -87,7 +87,7 @@
         "tools": "Salesforce CLI (SFDX), GitHub Actions, Scratch Orgs, Git, Apex Tests",
         "success": "Replaced manual change-set releases with repeatable pipelines and fewer deployment errors.",
         "timeline": "4 Weeks",
-        "desc": "Created a Git-based branching strategy and pipelines that validate pull requests against scratch orgs, run Apex tests, and promote metadata through UAT to production. Combines my AWS DevOps and Salesforce expertise."
+        "desc": "Created a Git-based branching strategy and pipelines that validate pull requests against scratch orgs, run Apex tests, and promote metadata through UAT to production. Combines AWS DevOps and Salesforce expertise."
     },
     {
         "id": 10,
