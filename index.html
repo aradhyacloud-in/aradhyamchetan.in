@@ -3,122 +3,242 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aradhya M Chetan | DevSecOps Engineer</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <title>Chetan Aradhya Mallikarjunaiah | AWS DevOps Engineer & Salesforce Developer</title>
+    <meta name="description" content="Chetan Aradhya Mallikarjunaiah – AWS Certified DevSecOps Engineer and Salesforce Developer (5+ years). Freelance cloud, automation and CRM engineering.">
+    <meta name="author" content="Chetan Aradhya Mallikarjunaiah">
+    <meta name="theme-color" content="#0b1020">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <nav class="navbar">
-              <div class="logo">
-                <a href="#hero"><img src="assets/images/ac_logo.webp" alt="Aradhya M Chetan Logo" class="nav-logo-img"></a>
-             </div>        
-            <ul class="nav-links">
+    <!-- Page effects (styled in CSS, driven by JS) -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+    <div class="cursor-glow" id="cursorGlow"></div>
+    <div class="bg-orbs" aria-hidden="true">
+        <span class="orb orb-aws"></span>
+        <span class="orb orb-sf"></span>
+    </div>
+
+    <nav class="navbar" id="navbar">
+        <div class="logo">
+            <a href="#hero"><img src="assets/images/ac_logo.webp" alt="Chetan Aradhya Logo" class="nav-logo-img"></a>
+        </div>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle menu"><i class="fa-solid fa-bars"></i></button>
+        <ul class="nav-links" id="navLinks">
             <li><a href="#about">About</a></li>
+            <li><a href="#expertise">Expertise</a></li>
             <li><a href="#skills">Skills</a></li>
             <li><a href="#projects">Projects</a></li>
             <li><a href="#education">Education</a></li>
-            <li><a href="#contact" class="btn-primary">Contact</a></li>
+            <li><a href="#contact" class="btn-primary">Hire Me</a></li>
         </ul>
     </nav>
 
+    <!-- HERO -->
     <section id="hero" class="hero">
-        <div class="hero-content fade-in">
-            <h1>Hi, I'm <span class="highlight">Aradhya M Chetan</span></h1>
-            <h2>AWS Certified DevSecOps Engineer</h2>
-            <p>Bridging Cloud Engineering and Security Compliance to deliver automated, secure, and cost-optimized infrastructure solutions for global scale.</p>
-            
-            <div class="hero-buttons">
-                <a href="#projects" class="btn-secondary">View Work</a>
+        <div class="hero-content">
+            <span class="hero-badge reveal"><span class="pulse-dot"></span> Available for freelance engagements</span>
+
+            <h1 class="reveal">Hi, I'm <span class="highlight">Chetan Aradhya Mallikarjunaiah</span></h1>
+
+            <h2 class="hero-role reveal">
+                <span class="typed-text" id="typedText" data-roles='["AWS Certified DevOps Engineer","Salesforce Developer","DevSecOps Specialist","Cloud & CRM Automation Expert"]'></span><span class="cursor">|</span>
+            </h2>
+
+            <p class="hero-tagline reveal">Engineering secure, scalable AWS cloud platforms and high-impact Salesforce solutions — <em>one trusted partner for infrastructure and CRM.</em></p>
+
+            <p class="hero-sub reveal">AWS Certified DevOps Engineer (Professional) with 5+ years of hands-on Salesforce experience. I help businesses automate delivery, harden security and turn Salesforce into a revenue engine.</p>
+
+            <div class="hero-buttons reveal">
+                <a href="#projects" class="btn-secondary">View Work <i class="fa-solid fa-arrow-right"></i></a>
                 <a href="mailto:aradhyacloud.in@gmail.com" class="btn-primary"><i class="fa-solid fa-envelope"></i> Let's Talk</a>
             </div>
 
-            <div class="social-icons">
-                <a href="https://www.linkedin.com/in/mchetan-aradhya/" target="_blank" title="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
-                <a href="mailto:aradhyacloud.in@gmail.com" title="Email/Google Meet"><i class="fa-solid fa-video"></i></a>
+            <div class="hero-stats reveal">
+                <div class="stat"><span class="stat-num" data-count="8" data-suffix="+">0</span><span class="stat-label">Years in IT</span></div>
+                <div class="stat"><span class="stat-num" data-count="5" data-suffix="+">0</span><span class="stat-label">Years Salesforce</span></div>
+                <div class="stat"><span class="stat-num" data-count="6" data-suffix="">0</span><span class="stat-label">Certifications</span></div>
+            </div>
+
+            <div class="social-icons reveal">
+                <a href="https://www.linkedin.com/in/mchetan-aradhya/" target="_blank" rel="noopener" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="mailto:aradhyacloud.in@gmail.com" title="Email"><i class="fa-solid fa-envelope"></i></a>
             </div>
         </div>
 
-        <div class="hero-image slide-in-right">
-            <div class="flip-container">
-                <div class="flipper">
-                    <div class="front">
-                        <img src="assets/images/profile_dp.webp" alt="Aradhya Chetan">
-                    </div>
-                    <div class="back">
-                        <div class="back-content">
-                            <h3>8+ Years</h3>
-                            <p>Industry Experience</p>
-                            <i class="fa-solid fa-cloud"></i>
-                        </div>
-                    </div>
+        <!-- Professional portrait (static, no floating/flip) -->
+        <div class="hero-image reveal-right">
+            <div class="portrait-wrap">
+                <div class="portrait-ring"></div>
+                <div class="portrait-frame">
+                    <img src="assets/images/profile_dp.webp" alt="Chetan Aradhya Mallikarjunaiah – AWS DevOps Engineer and Salesforce Developer">
                 </div>
+                <div class="portrait-caption">
+                    <strong>Chetan Aradhya M.</strong>
+                    <span>AWS DevOps &bull; Salesforce Developer</span>
+                </div>
+                <div class="portrait-chip chip-aws"><i class="fa-brands fa-aws"></i> AWS DOP-C02</div>
+                <div class="portrait-chip chip-sf"><i class="fa-brands fa-salesforce"></i> Salesforce Certified</div>
             </div>
         </div>
+
+        <a href="#about" class="scroll-hint" aria-label="Scroll down"><i class="fa-solid fa-chevron-down"></i></a>
     </section>
 
+    <!-- TRUST MARQUEE -->
+    <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+            <span>AWS</span><span>Salesforce</span><span>Terraform</span><span>Kubernetes</span><span>Apex</span><span>Lightning</span><span>Jenkins</span><span>Revenue Cloud</span><span>DevSecOps</span><span>Sales Cloud</span>
+            <span>AWS</span><span>Salesforce</span><span>Terraform</span><span>Kubernetes</span><span>Apex</span><span>Lightning</span><span>Jenkins</span><span>Revenue Cloud</span><span>DevSecOps</span><span>Sales Cloud</span>
+        </div>
+    </div>
+
+    <!-- ABOUT -->
     <section id="about" class="section">
-        <h2 class="section-title">Career Overview</h2>
+        <h2 class="section-title reveal">Career Overview</h2>
         <div class="about-grid">
-            <div class="about-text fade-in-scroll">
-                <p>AWS Certified DevSecOps Engineer with nearly a decade of experience engineering secure, scalable cloud infrastructure. Bridging the gap between software development, IT security, and continuous automation to deliver high-performance solutions.</p>
-                <p>I specialize in building modern, high-performance web applications and deploying them on secure, scalable, and highly available AWS architectures. By integrating security directly into the development lifecycle and CI/CD pipelines, I help organizations and independent clients deliver cost-optimized, resilient, and secure digital solutions from the ground up.</p>
+            <div class="about-text reveal">
+                <p>I'm <strong>Chetan Aradhya Mallikarjunaiah</strong>, an <strong>AWS Certified DevOps Engineer</strong> and <strong>Salesforce Developer</strong> with nearly a decade in IT and <strong>5+ years of dedicated Salesforce experience</strong>. I bridge two worlds that rarely meet: secure cloud infrastructure and enterprise CRM.</p>
+                <p>On the AWS side, I build automated, cost-optimized and compliant platforms with security embedded into every CI/CD stage. On the Salesforce side, I design and deliver Apex, Lightning and integration solutions across Sales Cloud, and I'm currently deepening my expertise in <strong>Salesforce Revenue Cloud</strong>.</p>
+                <p>The result for clients: one engineer who can architect the cloud, secure the pipeline and ship the CRM features that grow revenue.</p>
             </div>
-          <div class="certifications fade-in-scroll">
-                <div class="cert-card">
-                    <img src="assets/images/aws_badge.webp" alt="AWS Certified DevOps Engineer Professional" class="cert-badge">
-                    <h3>AWS Certified DevOps Engineer</h3>
-                    <p>Professional (DOP-C02)</p>
+
+            <div class="certifications">
+                <div class="cert-group-title reveal">AWS &amp; ITSM</div>
+                <div class="cert-grid">
+                    <div class="cert-card reveal">
+                        <img src="assets/images/aws_badge.webp" alt="AWS Certified DevOps Engineer Professional" class="cert-badge">
+                        <h3>AWS Certified DevOps Engineer</h3>
+                        <p>Professional (DOP-C02)</p>
+                    </div>
+                    <div class="cert-card reveal">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <h3>AWS Certified DevSecOps</h3>
+                        <p>Secure cloud delivery</p>
+                    </div>
+                    <div class="cert-card reveal">
+                        <i class="fa-solid fa-diagram-project"></i>
+                        <h3>ITIL 4 Foundation</h3>
+                        <p>IT Service Management</p>
+                    </div>
                 </div>
-                <div class="cert-card">
-                    <i class="fa-solid fa-shield-halved"></i>
-                    <h3>ITIL4 Foundation</h3>
-                    <p>IT Service Management</p>
+
+                <div class="cert-group-title reveal">Salesforce</div>
+                <div class="cert-grid">
+                    <div class="cert-card sf reveal">
+                        <i class="fa-brands fa-salesforce"></i>
+                        <h3>Certified Administrator</h3>
+                        <p>Salesforce Platform</p>
+                    </div>
+                    <div class="cert-card sf reveal">
+                        <i class="fa-solid fa-code"></i>
+                        <h3>Certified Platform Developer</h3>
+                        <p>Apex &amp; Lightning</p>
+                    </div>
+                    <div class="cert-card sf reveal">
+                        <i class="fa-solid fa-chart-pie"></i>
+                        <h3>Certified Sales Cloud Consultant</h3>
+                        <p>Sales Cloud</p>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <section id="skills" class="section bg-darker">
-        <h2 class="section-title">Core Competencies</h2>
-        <div class="skills-grid fade-in-scroll">
-            <div class="skill-category">
-                <h3><i class="fa-solid fa-server"></i> Cloud & Infrastructure</h3>
+    <!-- EXPERTISE: two pillars -->
+    <section id="expertise" class="section bg-darker">
+        <h2 class="section-title reveal">Two Platforms. One Engineer.</h2>
+        <div class="pillars">
+            <div class="pillar pillar-aws reveal">
+                <div class="pillar-icon"><i class="fa-brands fa-aws"></i></div>
+                <h3>AWS Cloud &amp; DevSecOps</h3>
+                <ul>
+                    <li>Secure, highly available AWS architectures</li>
+                    <li>CI/CD automation with security gates</li>
+                    <li>Infrastructure as Code &amp; Kubernetes (EKS)</li>
+                    <li>Compliance: ISO 27001, SOC 1/2, PCI DSS</li>
+                    <li>Cost optimization &amp; observability</li>
+                </ul>
+            </div>
+            <div class="pillar pillar-sf reveal">
+                <div class="pillar-icon"><i class="fa-brands fa-salesforce"></i></div>
+                <h3>Salesforce Development</h3>
+                <ul>
+                    <li>Apex, Triggers, LWC &amp; Flows</li>
+                    <li>Sales Cloud configuration &amp; automation</li>
+                    <li>REST/SOAP integrations &amp; data migration</li>
+                    <li>Salesforce DevOps &amp; release pipelines</li>
+                    <li>Revenue Cloud &mdash; CPQ, billing &amp; revenue lifecycle <span class="tag-learning">Learning</span></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="section">
+        <h2 class="section-title reveal">Core Competencies</h2>
+        <div class="skills-grid">
+            <div class="skill-category reveal">
+                <h3><i class="fa-solid fa-server"></i> Cloud &amp; Infrastructure</h3>
                 <p>AWS (EC2, S3, RDS, VPC, IAM, EKS), Linux, Windows</p>
             </div>
-            <div class="skill-category">
-                <h3><i class="fa-solid fa-code-merge"></i> CI/CD & Automation</h3>
+            <div class="skill-category reveal">
+                <h3><i class="fa-solid fa-code-merge"></i> CI/CD &amp; Automation</h3>
                 <p>Jenkins, ArgoCD, GitHub Actions, Maven, Git, Nexus</p>
             </div>
-            <div class="skill-category">
-                <h3><i class="fa-solid fa-cubes"></i> Containers & Orchestration</h3>
+            <div class="skill-category reveal">
+                <h3><i class="fa-solid fa-cubes"></i> Containers &amp; Orchestration</h3>
                 <p>Docker, Kubernetes, Helm, GitOps, Ingress</p>
             </div>
-            <div class="skill-category">
+            <div class="skill-category reveal">
                 <h3><i class="fa-solid fa-file-code"></i> Infrastructure as Code</h3>
                 <p>Terraform, CloudFormation, Ansible, Python, Shell</p>
             </div>
-            <div class="skill-category">
-                <h3><i class="fa-solid fa-lock"></i> DevSecOps & Compliance</h3>
+            <div class="skill-category reveal">
+                <h3><i class="fa-solid fa-lock"></i> DevSecOps &amp; Compliance</h3>
                 <p>IAM Policies, RBAC, KMS, ISO 27001, SOC 1/2, PCI DSS</p>
             </div>
-            <div class="skill-category">
-                <h3><i class="fa-solid fa-chart-line"></i> Monitoring & Logging</h3>
+            <div class="skill-category reveal">
+                <h3><i class="fa-solid fa-chart-line"></i> Monitoring &amp; Logging</h3>
                 <p>CloudWatch, Grafana, Elasticsearch, Prometheus</p>
+            </div>
+            <div class="skill-category sf reveal">
+                <h3><i class="fa-brands fa-salesforce"></i> Salesforce Development</h3>
+                <p>Apex, SOQL/SOSL, Triggers, Lightning Web Components, Aura, Visualforce, Flows</p>
+            </div>
+            <div class="skill-category sf reveal">
+                <h3><i class="fa-solid fa-chart-pie"></i> Sales Cloud &amp; Administration</h3>
+                <p>Lead-to-Opportunity automation, Security Model, Reports &amp; Dashboards, Approval Processes</p>
+            </div>
+            <div class="skill-category sf reveal">
+                <h3><i class="fa-solid fa-plug"></i> Integrations &amp; Salesforce DevOps</h3>
+                <p>REST/SOAP APIs, Platform Events, Data Loader, SFDX, Git-based CI/CD for Salesforce</p>
+            </div>
+            <div class="skill-category sf learning reveal">
+                <h3><i class="fa-solid fa-sack-dollar"></i> Revenue Cloud <span class="tag-learning">Currently Learning</span></h3>
+                <p>CPQ, Product &amp; Pricing, Quote-to-Cash, Billing, Revenue Lifecycle Management</p>
             </div>
         </div>
     </section>
 
-    <section id="projects" class="section">
-        <h2 class="section-title">Featured Projects</h2>
-        
+    <!-- PROJECTS (populated from projects.json by script.js) -->
+    <section id="projects" class="section bg-darker">
+        <h2 class="section-title reveal">Featured Projects</h2>
+
+        <div class="project-filters reveal" id="projectFilters">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="aws">AWS &amp; DevSecOps</button>
+            <button class="filter-btn" data-filter="salesforce">Salesforce</button>
+        </div>
+
         <div class="carousel-container">
-            <button class="carousel-btn prev-btn" id="prevBtn"><i class="fa-solid fa-chevron-left"></i></button>
-            
+            <button class="carousel-btn prev-btn" id="prevBtn" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button>
             <div class="projects-track" id="projectsTrack"></div>
-            
-            <button class="carousel-btn next-btn" id="nextBtn"><i class="fa-solid fa-chevron-right"></i></button>
+            <button class="carousel-btn next-btn" id="nextBtn" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button>
         </div>
     </section>
 
@@ -136,28 +256,38 @@
         </div>
     </div>
 
-    <section id="education" class="section bg-darker">
-        <h2 class="section-title">Education</h2>
-        <div class="timeline fade-in-scroll">
-            <div class="timeline-item">
+    <!-- EDUCATION -->
+    <section id="education" class="section">
+        <h2 class="section-title reveal">Education</h2>
+        <div class="timeline">
+            <div class="timeline-item reveal">
                 <div class="timeline-dot"></div>
-                <h3>Master's - 2015</h3>
-                <p>Kaunas Technological University, Lithuania & Denmark Technological University, Denmark</p>
+                <h3>Master's &ndash; 2015</h3>
+                <p>Kaunas Technological University, Lithuania &amp; Technical University of Denmark, Denmark</p>
             </div>
-            <div class="timeline-item">
+            <div class="timeline-item reveal">
                 <div class="timeline-dot"></div>
-                <h3>Bachelor of Engineering - 2012</h3>
+                <h3>Bachelor of Engineering &ndash; 2012</h3>
                 <p>Visvesvaraya Technological University (VTU), Belgaum, India</p>
             </div>
         </div>
     </section>
 
+    <!-- CONTACT -->
     <footer id="contact">
-        <h2>Ready to secure and scale your infrastructure?</h2>
-        <a href="mailto:aradhyacloud.in@gmail.com" class="btn-primary footer-btn"><i class="fa-brands fa-google"></i> Click to Chat on Google Workspace</a>
-        <p class="footer-email">Direct: aradhyacloud.in@gmail.com</p>
-        <p class="copyright">&copy; 2026 Aradhya Chetan. All Rights Reserved.</p>
+        <div class="footer-inner reveal">
+            <h2>Ready to secure your cloud and supercharge your Salesforce?</h2>
+            <p class="footer-lead">Let's build something reliable, secure and revenue-ready together.</p>
+            <div class="footer-actions">
+                <a href="mailto:aradhyacloud.in@gmail.com" class="btn-primary footer-btn"><i class="fa-solid fa-envelope"></i> Email Me</a>
+                <a href="https://www.linkedin.com/in/mchetan-aradhya/" target="_blank" rel="noopener" class="btn-secondary footer-btn"><i class="fa-brands fa-linkedin-in"></i> Connect on LinkedIn</a>
+            </div>
+            <p class="footer-email">Direct: <a href="mailto:aradhyacloud.in@gmail.com">aradhyacloud.in@gmail.com</a></p>
+        </div>
+        <p class="copyright">&copy; 2026 Chetan Aradhya Mallikarjunaiah. All Rights Reserved.</p>
     </footer>
+
+    <button class="back-to-top" id="backToTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
 
     <script src="script.js"></script>
 </body>
