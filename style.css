@@ -99,8 +99,9 @@ section, footer, .marquee { position: relative; z-index: 1; }
 .portrait-caption strong { font-size: .85rem; }
 .portrait-caption span { font-size: .7rem; color: var(--text-muted); }
 .portrait-chip { position: absolute; padding: .4rem .75rem; border-radius: 50px; font-size: .7rem; font-weight: 600; background: var(--bg-secondary); border: 1px solid var(--card-border); box-shadow: 0 10px 25px rgba(0,0,0,.45); display: flex; align-items: center; gap: .4rem; z-index: 2; white-space: nowrap; }
-.chip-aws { top: 16px; left: -22px; color: var(--aws-soft); }
-.chip-sf { top: 62px; right: -22px; color: var(--sf-soft); }
+.chip-aws, .chip-sf { top: auto; bottom: -3rem; }
+.chip-aws { left: 0; right: auto; color: var(--aws-soft); }
+.chip-sf { right: 0; left: auto; color: var(--sf-soft); }
 .scroll-hint { position: absolute; bottom: 1.6rem; left: 50%; transform: translateX(-50%); color: var(--text-muted); text-decoration: none; animation: bounce 2s infinite; }
 @keyframes bounce { 50% { transform: translate(-50%, 8px); } }
 
@@ -254,8 +255,11 @@ footer { text-align: center; padding: 6rem 10% 2.5rem; background: radial-gradie
     .hero-image { order: 1; }
     .hero-tagline, .hero-sub { margin-inline: auto; }
     .hero-buttons, .hero-stats, .social-icons { justify-content: center; }
-    .portrait-wrap { max-width: 210px; }
-    .chip-aws { left: -14px; } .chip-sf { right: -14px; }
+    .portrait-chip { font-size: .64rem; padding: .35rem .6rem; }
+.portrait-wrap { margin-bottom: 4.8rem; }
+.chip-aws { left: 50%; transform: translateX(-50%); bottom: -2.6rem; }
+.chip-sf { right: auto; left: 50%; transform: translateX(-50%); bottom: -5rem; }
+    
     .about-grid { grid-template-columns: 1fr; gap: 3rem; }
     .scroll-hint { display: none; }
 }
